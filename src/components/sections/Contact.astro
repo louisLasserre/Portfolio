@@ -1,0 +1,27 @@
+---
+import Mail from "../icons/Mail.astro";
+import Phone from "../icons/Phone.astro";
+import { contacts } from "../../data/contact";
+import { sections } from "../../data/navigation";
+
+const icons = { phone: Phone, mail: Mail };
+const followText = "Au plaisir de se rencontrer autour d’un café ☕️";
+---
+
+<section id={sections.contact} class="container mx-auto scroll-mt-32">
+  <ul class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mt-4">
+    {
+      contacts.map(({ icon, label, href }) => {
+        const Icon = icons[icon];
+        return (
+          <li>
+            <a href={href} class="flex items-center gap-3" data-follow={followText}>
+              <Icon />
+              <span data-follow={followText}>{label}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

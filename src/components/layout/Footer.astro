@@ -1,0 +1,79 @@
+---
+import FooterColumn from "./FooterColumn.astro";
+import PurpleHeart from "../icons/PurpleHeart.astro";
+import { footerColumns, socialLinks } from "../../data/navigation";
+
+import Github from "@assets/icons/Github.png";
+import Linkedin from "@assets/icons/Linkedin.png";
+
+const currentYear = new Date().getFullYear();
+---
+
+<!-- the footer is fixed under the page; this spacer reveals it on scroll -->
+<div class="footerSpacer"></div>
+<footer class="bg-primary text-background py-8 mt-8 footer">
+  <div class="container mx-auto">
+    <div class="flex flex-col md:flex-row md:justify-between">
+      <article>
+        <p class="font-title size-h2 md:leading-[4.3rem]">
+          Louis<br />LASSERRE
+        </p>
+        <p class="block mt-2 md:mt-6">
+          Développeur <span class="text-secondaryContrast">full-stack</span>
+        </p>
+      </article>
+      <nav class="md:flex md:align-top gap-12 md:mr-20" aria-label="Plan du site">
+        {footerColumns.map((column) => <FooterColumn {...column} />)}
+      </nav>
+    </div>
+    <p class="mt-6 w-full text-center md:text-left">
+      Fait avec <PurpleHeart /> et <a
+        class="text-secondaryContrast"
+        href="https://astro.build/"
+        target="_blank"
+        rel="noreferrer">Astro</a
+      >
+    </p>
+    <div class="h-px bg-background/20 w-full my-4"></div>
+    <div class="flex justify-between">
+      <p class="md:block">© {currentYear} Louis Lasserre. Tous droits réservés.</p>
+      <div>
+        <a target="_blank" rel="noreferrer" class="mr-2" href={socialLinks.github}
+          ><img class="w-8 h-8 inline-block" src={Github.src} alt="Mon GitHub" /></a
+        >
+        <a target="_blank" rel="noreferrer" href={socialLinks.linkedin}
+          ><img class="w-8 h-8 inline-block" src={Linkedin.src} alt="Mon LinkedIn" /></a
+        >
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footerSpacer {
+    height: var(--footer-height);
+    position: relative;
+    z-index: 1;
+  }
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+  }
+</style>
+
+<script>
+  // keep the spacer as tall as the footer, including after a resize
+  const footer = document.querySelector<HTMLElement>(".footer");
+  if (footer) {
+    const sync = () =>
+      document.documentElement.style.setProperty(
+        "--footer-height",
+        `${footer.offsetHeight}px`
+      );
+    new ResizeObserver(sync).observe(footer);
+    sync();
+  }
+</script>

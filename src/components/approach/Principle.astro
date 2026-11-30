@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  Drawing: (props: Record<string, unknown>) => unknown;
+}
+
+const { title, description, Drawing } = Astro.props;
+---
+
+<li class="flex items-center gap-6">
+  <div class="w-24 md:w-28 shrink-0 aspect-square grid place-items-center">
+    <Drawing />
+  </div>
+  <div>
+    <h3 class="font-title text-secondary text-xl md:text-2xl">{title}</h3>
+    <p class="mt-1 max-w-sm">{description}</p>
+  </div>
+</li>

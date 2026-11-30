@@ -1,0 +1,21 @@
+---
+import type { Link } from "../../data/navigation";
+
+interface Props {
+  title: string;
+  links: Link[];
+}
+
+const { title, links } = Astro.props;
+---
+
+<div class="flex flex-col gap-2 my-6">
+  <p class="font-button inline-block mb-2">{title}</p>
+  {
+    links.map((link) => (
+      <a class="font-text block" href={link.href}>
+        {link.label}
+      </a>
+    ))
+  }
+</div>

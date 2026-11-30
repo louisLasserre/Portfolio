@@ -3,8 +3,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #e0dfdd;
-  --color-primary: #0e0e0e;
+  --color-background: #f5efe6;
+  --color-surface: #fbf8f3;
+  --color-primary: #1c1915;
+  --color-line: #ddd3c5;
+  --color-taupe: #bfb1a0;
   --color-secondary: #7000ff;
   --color-secondaryContrast: #b08cec;
 
@@ -20,6 +23,11 @@
   --text-Xlh3: 1.5rem;
 
   --spacing-container: 4rem;
+
+  --shadow-float: 0 1px 2px rgb(60 45 30 / 0.04),
+    0 12px 32px -12px rgb(60 45 30 / 0.18);
+  --shadow-float-lg: 0 2px 4px rgb(60 45 30 / 0.04),
+    0 28px 40px -26px rgb(60 45 30 / 0.32);
 }
 
 @font-face {
@@ -44,8 +52,9 @@
   font-display: swap;
 }
 
-@utility bordered-black {
-  @apply border-[2px] border-primary p-2;
+/* light, floating box: thin warm line + soft shadow */
+@utility bordered {
+  @apply border border-line bg-surface shadow-float;
 }
 
 @layer base {
@@ -86,38 +95,39 @@ a {
   text-decoration: underline;
 }
 
-span.animateLetters {
-  overflow: hidden;
-  display: flex;
+/* Entrance: fade in and rise slightly. Stagger with style="--delay: 0.9s" */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s)
+    forwards;
 }
-
-.animatedLetter {
-  animation-fill-mode: forwards;
-  animation-name: letterFromB;
-  animation-duration: 0.3s;
-  transform: translateY(120%) rotate(16deg);
-  display: inline-block;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-/*cubic-bezier(0.165, 0.84, 0.44, 1)*/
-@keyframes letterFromB {
-  0% {
-    transform: translateY(120%) rotate(30deg);
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: none;
   }
-  100% {
-    transform: translateY(0%) rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    transform: none;
+    animation-name: fadeInOnly;
+    animation-duration: 0.6s;
+  }
+  @keyframes fadeInOnly {
+    to {
+      opacity: 1;
+    }
   }
 }
 
 html,
 body {
   width: 100vw;
-  overflow-x: hidden;
+  /* clip (not hidden) so position: sticky keeps working */
+  overflow-x: clip;
 }
 
-div[data-disapear] {
-  transition: all 0.2s;
-}
 
 @layer base {
   /* Tailwind v3 compat: default border color was gray-200 */
@@ -152,7 +162,14 @@ div[data-disapear] {
   }
 
   body {
-    @apply bg-background;
+    @apply text-primary;
+    /* cream on top, footer color at the bottom: fills behind the page's
+       rounded bottom corners (and the overscroll bounce) */
+    background: linear-gradient(
+      to bottom,
+      var(--color-background) 50%,
+      var(--color-primary) 50%
+    );
   }
 }
 
@@ -164,6 +181,9 @@ div[data-disapear] {
 .ml-c {
   margin-left: var(--start-container);
   @apply md:px-4;
+}
+.mr-c {
+  margin-right: var(--start-container);
 }
 .pl-c {
   padding-left: var(--start-container);

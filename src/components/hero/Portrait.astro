@@ -1,0 +1,117 @@
+---
+/**
+ * Round portrait with the two signature circles. The circles grow in on
+ * load and follow the mouse slightly.
+ */
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<div class="portrait">
+  <div class="circle circle--small hidden sm:block" data-follow-ratio="0.08"></div>
+  <div class="circle circle--big" data-follow-ratio="0.04"></div>
+  <a href={href}>
+    <img
+      class="w-full h-full object-contain"
+      src="/images/Me.webp"
+      alt="Photo de profil de Louis Lasserre"
+      data-follow="En savoir plus 👀"
+    />
+  </a>
+</div>
+
+<style>
+  .portrait {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .portrait a {
+    z-index: 15;
+    position: relative;
+  }
+  .portrait img {
+    filter: grayscale(1);
+    transition: filter 0.2s;
+  }
+  .portrait a:hover img {
+    filter: grayscale(0);
+  }
+
+  .circle {
+    position: absolute;
+    aspect-ratio: 1;
+    border: 1px solid;
+    border-radius: 50%;
+    transform: scale(1);
+    transition: transform 0.2s;
+    animation-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .circle--small {
+    width: 250%;
+    border-color: var(--color-taupe);
+    z-index: 10;
+    animation-name: growSmall;
+    animation-duration: 0.6s;
+  }
+  .circle--small:hover {
+    transform: scale(1.1);
+  }
+  .circle--big {
+    width: 70vw;
+    border-color: color-mix(in srgb, var(--color-taupe) 55%, transparent);
+    z-index: 8;
+    animation-name: growBig;
+    animation-duration: 0.8s;
+  }
+  .circle--big:hover {
+    transform: scale(1.02);
+  }
+
+  @keyframes growBig {
+    0% {
+      transform: scale(0.2);
+    }
+    70%,
+    75% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes growSmall {
+    0% {
+      transform: scale(0.2);
+    }
+    70%,
+    75% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+</style>
+
+<script>
+  // the circles drift a little towards the mouse while hovered
+  document.querySelectorAll<HTMLElement>("[data-follow-ratio]").forEach((circle) => {
+    const ratio = Number(circle.dataset.followRatio);
+
+    circle.addEventListener("mousemove", ({ offsetX, offsetY }) => {
+      const x = circle.clientWidth / 2 - offsetX;
+      const y = circle.clientHeight / 2 - offsetY;
+      circle.style.transition = "transform 0s";
+      circle.style.transform = `translate(${-x * ratio}px, ${-y * ratio}px)`;
+    });
+    circle.addEventListener("mouseleave", () => {
+      circle.style.transition = "transform 0.2s";
+      circle.style.transform = "translate(0px, 0px)";
+    });
+  });
+</script>

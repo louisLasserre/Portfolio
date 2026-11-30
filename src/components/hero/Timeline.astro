@@ -1,0 +1,85 @@
+---
+import type { Experience } from "../../data/experience";
+
+interface Props {
+  items: Experience[];
+  class?: string;
+  style?: string;
+}
+
+const { items, class: className, style } = Astro.props;
+---
+
+<ol class:list={["timeline", className]} style={style} aria-label="Expérience">
+  {
+    items.map(({ year, company, duration, role }) => (
+      <li>
+        <span class="timeline__year">{year}</span>
+        <p>
+          <span class="font-button">{company}</span> <span class="timeline__duration">{duration}</span>
+        </p>
+        <p class="timeline__role">{role}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding-left: calc(3rem + 1.5rem);
+  }
+  .timeline li {
+    position: relative;
+  }
+  /* dot */
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -1.5rem;
+    top: 0.45em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-secondary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 15%, transparent);
+  }
+  /* connector to the next dot */
+  .timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem + 4px);
+    top: calc(0.45em + 15px);
+    bottom: calc(-1.1rem - 0.45em + 6px);
+    width: 1px;
+    background: linear-gradient(
+      var(--color-secondary),
+      color-mix(in srgb, var(--color-secondary) 25%, transparent)
+    );
+  }
+  /* year on the left of the dot */
+  .timeline__year {
+    position: absolute;
+    left: calc(-1.5rem - 3rem);
+    width: 2.4rem;
+    top: 0.1em;
+    text-align: right;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline__duration {
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-secondary);
+    background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  }
+  .timeline__role {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  }
+</style>

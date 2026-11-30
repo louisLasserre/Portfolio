@@ -1,0 +1,68 @@
+---
+/**
+ * Big hero title. Each line's letters condense from a soft blur.
+ * Screen readers get the plain text once; the animated letters are hidden.
+ */
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<h1 class="animated-title uppercase size-h1 leading-[4rem] md:leading-[6.6rem] mb-4 mt-4">
+  <span class="sr-only">{lines.join(" ")}</span>
+  {lines.map((line) => <span class="animated-title__line" aria-hidden="true">{line}</span>)}
+</h1>
+
+<style>
+  .animated-title__line {
+    display: flex;
+  }
+  /* letters are created by the script below, hence :global */
+  .animated-title :global(.animated-title__letter) {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(15%);
+    animation: letterBlurIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes letterBlurIn {
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animated-title :global(.animated-title__letter) {
+      filter: none;
+      transform: none;
+      animation-name: letterFadeIn;
+      animation-duration: 0.6s;
+    }
+    @keyframes letterFadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  }
+</style>
+
+<script>
+  const LINE_DELAY = 0.25;
+  const LETTER_DELAY = 0.035;
+
+  document.querySelectorAll(".animated-title__line").forEach((line, lineIndex) => {
+    const text = line.textContent ?? "";
+    line.textContent = "";
+
+    [...text].forEach((char, charIndex) => {
+      const letter = document.createElement("span");
+      letter.className = "animated-title__letter";
+      letter.textContent = char;
+      letter.style.animationDelay = `${lineIndex * LINE_DELAY + charIndex * LETTER_DELAY}s`;
+      line.appendChild(letter);
+    });
+  });
+</script>

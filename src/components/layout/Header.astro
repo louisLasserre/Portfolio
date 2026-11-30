@@ -1,0 +1,15 @@
+---
+import Nav from "./Nav.astro";
+---
+
+<header class="site-header fixed top-0 right-0 z-10 py-5 mr-c pr-4 md:pr-0">
+  <Nav />
+</header>
+
+<style>
+  /* white + difference = dark on the cream, light on the footer and photos */
+  .site-header {
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+</style>

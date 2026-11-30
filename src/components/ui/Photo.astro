@@ -1,0 +1,23 @@
+---
+/** A lazy-loaded photo that can float on scroll (see scripts/effects/parallax.ts). */
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  parallax?: number;
+  class?: string;
+}
+
+const { src, alt, width = 1000, height = 1333, parallax, class: className } = Astro.props;
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  loading="lazy"
+  class={className}
+  data-parallax={parallax}
+/>

@@ -1,0 +1,37 @@
+---
+import Principle from "../approach/Principle.astro";
+import Highlight from "../ui/Highlight.astro";
+import { principles } from "../../data/principles";
+---
+
+<section class="container mx-auto">
+  <div class="md:grid md:grid-cols-12 md:gap-x-12">
+    <div class="md:col-span-6 lg:col-span-5">
+      <div class="md:sticky md:top-32 max-w-xl flex flex-col gap-4">
+        <p>
+          Un bon produit se construit <Highlight>en équipe</Highlight>. Avec les
+          designers, les PM et les développeurs, on partage les idées et on avance
+          ensemble.
+        </p>
+        <p>
+          Au-delà des maquettes, je sais <Highlight>concevoir un produit</Highlight> :
+          comprendre le besoin, imaginer l'interface et l'améliorer grâce aux
+          retours des utilisateurs.
+        </p>
+        <p>
+          <Highlight>Autonome et proactif</Highlight>, je repère les problèmes et
+          propose des solutions pour faire gagner du temps à toute l'équipe.
+        </p>
+        <p>Et dans tout ce que l'on construit, trois principes :</p>
+      </div>
+    </div>
+
+    <ol class="md:col-start-7 md:col-span-6 mt-14 md:mt-0 flex flex-col gap-12 md:gap-16">
+      {principles.map((principle) => <Principle {...principle} />)}
+    </ol>
+  </div>
+
+  <p class="mt-20 md:mt-24 text-center font-text md:text-lg text-primary/60">
+    Toujours avec le sourire <span aria-hidden="true">☀️</span>
+  </p>
+</section>

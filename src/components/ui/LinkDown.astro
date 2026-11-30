@@ -1,0 +1,17 @@
+---
+import ArrowDown from "../icons/ArrowDown.astro";
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a href={href} class:list={["block", className]}>
+  <div class="flex flex-col items-center gap-4">
+    <slot />
+    <ArrowDown />
+  </div>
+</a>

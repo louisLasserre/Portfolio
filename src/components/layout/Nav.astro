@@ -1,0 +1,49 @@
+---
+import { headerLinks } from "../../data/navigation";
+---
+
+<nav aria-label="Navigation principale">
+  <ul class="flex gap-5 md:gap-8 text-sm md:text-base">
+    {
+      headerLinks.map(({ label, href }) => (
+        <li>
+          <a href={href} class="nav-link font-text">
+            <span aria-hidden="true" class="nav-slash">/</span>
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+  }
+  .nav-slash {
+    font-family: var(--font-title);
+    margin-right: 0.15em;
+    opacity: 0.6;
+  }
+  /* underline: draws in from the left on hover, leaves towards the right */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+</style>
