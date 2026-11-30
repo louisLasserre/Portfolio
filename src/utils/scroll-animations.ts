@@ -9,7 +9,7 @@ const observerContinue = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.style.transform = "translate(-50%, -50%) rotate(130deg)";
+        entry.target.style.rotate = "130deg";
       }
     });
   },

@@ -52,7 +52,7 @@ const { carouselData } = Astro.props;
     carouselData.map((element: TCarouselData, index: number) => {
       return (
         <button
-          class=" flex-grow py-6 max-w-[6rem] carousel-btn"
+          class=" grow py-6 max-w-[6rem] carousel-btn"
           aria-label={`go to slide number ${index + 1}`}
         >
           <div class="bg-black h-[3px] " carousel-btn-index={index + 1} />

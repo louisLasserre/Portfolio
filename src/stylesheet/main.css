@@ -1,6 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@layer theme, base, components, utilities;
+@import "modern-normalize" layer(base);
+@import "tailwindcss";
+
+@theme {
+  --color-background: #e0dfdd;
+  --color-primary: #0e0e0e;
+  --color-secondary: #7000ff;
+  --color-secondaryContrast: #b08cec;
+
+  --font-title: "Merriweather-sans";
+  --font-text: "Raleway-regular";
+  --font-button: "Raleway-semibold";
+
+  --text-h1: 3rem;
+  --text-h2: 2rem;
+  --text-h3: 0.9;
+  --text-Xlh1: 5rem;
+  --text-Xlh2: 4.5rem;
+  --text-Xlh3: 1.5rem;
+
+  --spacing-container: 4rem;
+}
 
 @font-face {
   font-family: "Merriweather-sans";
@@ -24,10 +44,11 @@
   font-display: swap;
 }
 
+@utility bordered-black {
+  @apply border-[2px] border-primary p-2;
+}
+
 @layer base {
-  .bordered-black {
-    @apply border-[2px] border-primary p-2;
-  }
   .size-h1 {
     @apply text-h1;
   }
@@ -98,32 +119,46 @@ div[data-disapear] {
   transition: all 0.2s;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-title;
-}
-a,
-button {
-  @apply font-button;
-}
-p,
-span  {
-  @apply font-text;
-}
+@layer base {
+  /* Tailwind v3 compat: default border color was gray-200 */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
 
-body {
-  @apply bg-background;
+  /* Tailwind v3 compat: buttons used cursor: pointer */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-title;
+  }
+  a,
+  button {
+    @apply font-button;
+  }
+  p {
+    @apply font-text;
+  }
+
+  body {
+    @apply bg-background;
+  }
 }
 
 /* ---------------cointainer stuff ---------------------*/
-@layer components {
-  .container {
-    @apply px-4;
-  }
+@utility container {
+  @apply px-4;
 }
 
 .ml-c {

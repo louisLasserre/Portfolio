@@ -1,6 +1,7 @@
 {
   "name": "directus-astro-example",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -8,14 +9,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/tailwind": "^3.0.0",
-    "@directus/sdk": "10.1.4",
-    "tailwindcss": "^3.2.4"
+    "@directus/sdk": "^27.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/vue": "^1.1.0",
-    "astro": "^2.0.14",
-    "modern-normalize": "1.1.0",
-    "vue": "3.2.41"
+    "@astrojs/vue": "^7.1.6",
+    "astro": "^7.4.13",
+    "modern-normalize": "^3.0.1",
+    "vue": "^3.5.46"
   }
 }

@@ -1,20 +1,22 @@
-import { Directus } from "@directus/sdk";
+import { createDirectus, rest, authentication, staticToken } from "@directus/sdk";
 
 export const getDirectusClient = async () => {
-  const directus = new Directus(import.meta.env.PUBLIC_DIRECTUS_URL);
+  const url = import.meta.env.PUBLIC_DIRECTUS_URL;
 
-  if (directus.auth.token) return directus;
+  if (import.meta.env.DIRECTUS_STATIC_TOKEN) {
+    return createDirectus(url)
+      .with(staticToken(import.meta.env.DIRECTUS_STATIC_TOKEN))
+      .with(rest());
+  }
+
+  const directus = createDirectus(url).with(authentication()).with(rest());
 
   if (import.meta.env.DIRECTUS_EMAIL && import.meta.env.DIRECTUS_PASSWORD) {
-    console.log('okkkkk');
-    await directus.auth.login({
+    await directus.login({
       email: import.meta.env.DIRECTUS_EMAIL,
       password: import.meta.env.DIRECTUS_PASSWORD,
     });
-  } else if (import.meta.env.DIRECTUS_STATIC_TOKEN) {
-    await directus.auth.static(import.meta.env.DIRECTUS_STATIC_TOKEN);
   }
 
-  console.log(directus);
   return directus;
 };

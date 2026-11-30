@@ -1,5 +1,4 @@
 ---
-import "modern-normalize";
 import "../stylesheet/main.css";
 
 import Header from "@components/Header.astro";
@@ -46,6 +45,8 @@ import FollowingTag from "@components/FollowingTag.astro";
   </body>
 
   <style>
+    @reference "../stylesheet/main.css";
+
     .mainContent {
       position: relative;
       z-index: 2;
