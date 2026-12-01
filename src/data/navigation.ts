@@ -30,7 +30,7 @@ export const footerColumns: { title: string; links: Link[] }[] = [
   },
   {
     title: "Informations",
-    links: [{ label: "Mentions légales", href: "/legals" }],
+    links: [{ label: "Mentions légales", href: "/legals/" }],
   },
 ];
 

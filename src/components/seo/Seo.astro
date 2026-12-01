@@ -1,0 +1,82 @@
+---
+import { site } from "../../data/site";
+
+export interface Props {
+  /** page title; the home page uses the full site title */
+  title?: string;
+  description?: string;
+  /** path or absolute URL of the share image (1200x630) */
+  image?: string;
+  /** keep the page out of search results (404, legal pages...) */
+  noindex?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  image = site.image,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${Astro.site}#person`,
+      name: site.name,
+      jobTitle: site.jobTitle,
+      url: Astro.site?.toString(),
+      image: new URL("/images/Me.webp", Astro.site).toString(),
+      email: `mailto:${site.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressCountry: "FR",
+      },
+      sameAs: site.sameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${Astro.site}#website`,
+      url: Astro.site?.toString(),
+      name: site.name,
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${Astro.site}#person` },
+    },
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content={site.themeColor} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

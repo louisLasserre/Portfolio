@@ -1,0 +1,66 @@
+---
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+import { site } from "../data/site";
+---
+
+<DefaultLayout
+  title="Mentions légales | Louis Lasserre"
+  description="Mentions légales du site louislasserre.fr : éditeur, hébergement et données personnelles."
+>
+  <main class="container mx-auto py-40 legals">
+    <h1 class="font-title size-h2">Mentions légales</h1>
+
+    <section>
+      <h2 class="font-title">Éditeur du site</h2>
+      <p>
+        Ce site est édité à titre personnel par {site.name}, développeur
+        full-stack basé à {site.city}.
+      </p>
+      <p>Contact : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </section>
+
+    <section>
+      <h2 class="font-title">Hébergement</h2>
+      <p>
+        Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.{" "}
+        <a href="https://vercel.com" target="_blank" rel="noreferrer">vercel.com</a>
+      </p>
+      <p>Nom de domaine enregistré auprès d'OVHcloud, 2 rue Kellermann, 59100 Roubaix, France.</p>
+    </section>
+
+    <section>
+      <h2 class="font-title">Données personnelles</h2>
+      <p>
+        Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.
+        Les échanges par e-mail ou par téléphone ne sont utilisés que pour vous
+        répondre.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="font-title">Propriété intellectuelle</h2>
+      <p>
+        Les textes, photos et le logo de ce site sont la propriété de {site.name},
+        sauf mention contraire. Toute reproduction sans autorisation est interdite.
+      </p>
+    </section>
+
+    <p class="mt-12"><a href="/">Retourner à l'accueil</a></p>
+  </main>
+</DefaultLayout>
+
+<style>
+  .legals {
+    max-width: 46rem;
+  }
+  .legals section {
+    margin-top: 3rem;
+  }
+  .legals h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+  }
+  .legals p + p {
+    margin-top: 0.5rem;
+  }
+</style>
